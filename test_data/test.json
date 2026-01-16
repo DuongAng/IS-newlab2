@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Band_A_Test",
+    "coordinates": {
+      "x": 10.5,
+      "y": 100
+    },
+    "genre": "SOUL",
+    "numberOfParticipants": 5,
+    "singlesCount": 3,
+    "description": "First test band",
+    "bestAlbum": {
+      "name": "Album_A",
+      "tracks": 5
+    },
+    "albumsCount": 2,
+    "studio": {
+      "name": "Studio_A",
+      "address": "Address A"
+    }
+  },
+  {
+    "name": "Band_B_Test",
+    "coordinates": {
+      "x": 20.0,
+      "y": 200
+    },
+    "genre": "HIP_HOP",
+    "numberOfParticipants": 7,
+    "singlesCount": 4,
+    "description": "Second test band",
+    "bestAlbum": {
+      "name": "Album_B",
+      "tracks": 7
+    },
+    "albumsCount": 3,
+    "studio": {
+      "name": "Studio_B",
+      "address": "Address B"
+    }
+  }
+]

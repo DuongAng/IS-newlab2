@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="Test Plan">
+      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+        <collectionProp name="Arguments.arguments"/>
+      </elementProp>
+    </TestPlan>
+    <hashTree>
+      <ConfigTestElement guiclass="HttpDefaultsGui" testclass="ConfigTestElement" testname="HTTP Request Defaults">
+        <stringProp name="HTTPSampler.domain">localhost</stringProp>
+        <stringProp name="HTTPSampler.port">8080</stringProp>
+        <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+          <collectionProp name="Arguments.arguments"/>
+        </elementProp>
+        <stringProp name="HTTPSampler.implementation">HttpClient4</stringProp>
+      </ConfigTestElement>
+      <hashTree/>
+      <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+        <collectionProp name="Arguments.arguments">
+          <elementProp name="band1" elementType="Argument">
+            <stringProp name="Argument.name">band1</stringProp>
+            <stringProp name="Argument.value">Band_1</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="band2" elementType="Argument">
+            <stringProp name="Argument.name">band2</stringProp>
+            <stringProp name="Argument.value">Band_2</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="band3" elementType="Argument">
+            <stringProp name="Argument.name">band3</stringProp>
+            <stringProp name="Argument.value">Band_3</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="band4" elementType="Argument">
+            <stringProp name="Argument.name">band4</stringProp>
+            <stringProp name="Argument.value">Band_4</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="band5" elementType="Argument">
+            <stringProp name="Argument.name">band5</stringProp>
+            <stringProp name="Argument.value">Band_5</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="band6" elementType="Argument">
+            <stringProp name="Argument.name">band6</stringProp>
+            <stringProp name="Argument.value">Band_6</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="band7" elementType="Argument">
+            <stringProp name="Argument.name">band7</stringProp>
+            <stringProp name="Argument.value">Band_7</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="band8" elementType="Argument">
+            <stringProp name="Argument.name">band8</stringProp>
+            <stringProp name="Argument.value">Band_8</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="band9" elementType="Argument">
+            <stringProp name="Argument.name">band9</stringProp>
+            <stringProp name="Argument.value">Band_9</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="band10" elementType="Argument">
+            <stringProp name="Argument.name">band10</stringProp>
+            <stringProp name="Argument.value">Band_10</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+        </collectionProp>
+      </Arguments>
+      <hashTree/>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="ADMIN1">
+        <intProp name="ThreadGroup.num_threads">1</intProp>
+        <intProp name="ThreadGroup.ramp_time">1</intProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller">
+          <stringProp name="LoopController.loops">1</stringProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+      </ThreadGroup>
+      <hashTree>
+        <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager">
+          <collectionProp name="HeaderManager.headers">
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Content-Type</stringProp>
+              <stringProp name="Header.value">application/json</stringProp>
+            </elementProp>
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Authorization</stringProp>
+              <stringProp name="Header.value">Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbjEiLCJpYXQiOjE3NjgxNjY4NDEsImV4cCI6MTc2ODUyNjg0MX0.nAaNQbhsfFcQ8EELLmvg0QCRvOCzlt01BzNcrmy3gFM</stringProp>
+            </elementProp>
+          </collectionProp>
+        </HeaderManager>
+        <hashTree/>
+        <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="JSR223 PreProcessor">
+          <stringProp name="scriptLanguage">groovy</stringProp>
+          <stringProp name="parameters"></stringProp>
+          <stringProp name="filename"></stringProp>
+          <stringProp name="cacheKey">true</stringProp>
+          <stringProp name="script">// Lấy threadNum
+int tnum = ctx.getThreadNum() + 1 // ThreadNum bắt đầu từ 0
+// Lấy tên band từ UDV
+String bandName = vars.get(&quot;band&quot; + tnum)
+// Gán vào biến tạm để JSON body dùng
+vars.put(&quot;currentBand&quot;, bandName)
+// description
+String threadName = ctx.getThreadName()
+String description = &quot;Created by &quot; + threadName
+vars.put(&quot;currentDescription&quot;, description)</stringProp>
+        </JSR223PreProcessor>
+        <hashTree/>
+        <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="Extract Band Id">
+          <stringProp name="JSONPostProcessor.referenceNames">bandId</stringProp>
+          <stringProp name="JSONPostProcessor.jsonPathExprs">$.id</stringProp>
+          <stringProp name="JSONPostProcessor.match_numbers">1</stringProp>
+        </JSONPostProcessor>
+        <hashTree/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="ADMIN1 - UPDATE" enabled="false">
+          <stringProp name="HTTPSampler.path">/api/music-bands/13</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">PUT</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{&#xd;
+  &quot;name&quot;: &quot;The Rolling Codes Updated by admin1&quot;,&#xd;
+  &quot;coordinates&quot;: {&#xd;
+    &quot;x&quot;: 50.0,&#xd;
+    &quot;y&quot;: 200.0&#xd;
+  },&#xd;
+  &quot;genre&quot;: &quot;SOUL&quot;,&#xd;
+  &quot;numberOfParticipants&quot;: 15,&#xd;
+  &quot;singlesCount&quot;: 20,&#xd;
+  &quot;description&quot;: &quot;Updated by admin1&quot;,&#xd;
+  &quot;bestAlbum&quot;: {&#xd;
+    &quot;name&quot;: &quot;Debugging Symphony Reloaded&quot;,&#xd;
+    &quot;tracks&quot;: 12&#xd;
+  },&#xd;
+  &quot;albumsCount&quot;: 7,&#xd;
+  &quot;studio&quot;: {&#xd;
+    &quot;id&quot;: 101,&#xd;
+    &quot;name&quot;: &quot;Studio_Admin1&quot;,&#xd;
+    &quot;address&quot;: &quot;Address_Admin1&quot;&#xd;
+  }&#xd;
+}&#xd;
+</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="ADMIN1-CREATE" enabled="false">
+          <stringProp name="HTTPSampler.path">/api/music-bands</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{&#xd;
+  &quot;name&quot;: &quot;${currentBand}&quot;,&#xd;
+  &quot;coordinates&quot;: { &quot;x&quot;: ${__Random(0,56)}, &quot;y&quot;: ${__Random(0,892)} },&#xd;
+  &quot;genre&quot;: &quot;SOUL&quot;,&#xd;
+  &quot;numberOfParticipants&quot;: ${__Random(1,20)},&#xd;
+  &quot;singlesCount&quot;: ${__Random(1,50)},&#xd;
+  &quot;description&quot;: &quot;Create by admin1&quot;,&#xd;
+  &quot;bestAlbum&quot;: { &quot;name&quot;: &quot;Album_${__threadNum}&quot;, &quot;tracks&quot;: ${__Random(1,20)} },&#xd;
+  &quot;albumsCount&quot;: ${__Random(1,10)},&#xd;
+  &quot;studio&quot;: { &quot;name&quot;: &quot;Studio_${__threadNum}&quot;, &quot;address&quot;: &quot;Address ${__threadNum}&quot; }&#xd;
+}&#xd;
+</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="ADMIN1 - DELETE">
+          <stringProp name="HTTPSampler.path">/api/music-bands/10</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">DELETE</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree/>
+      </hashTree>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="ADMIN2">
+        <intProp name="ThreadGroup.num_threads">1</intProp>
+        <intProp name="ThreadGroup.ramp_time">1</intProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller">
+          <stringProp name="LoopController.loops">1</stringProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+      </ThreadGroup>
+      <hashTree>
+        <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="JSR223 PreProcessor">
+          <stringProp name="scriptLanguage">groovy</stringProp>
+          <stringProp name="parameters"></stringProp>
+          <stringProp name="filename"></stringProp>
+          <stringProp name="cacheKey">true</stringProp>
+          <stringProp name="script">// Lấy threadNum
+int tnum = ctx.getThreadNum() + 1 // ThreadNum bắt đầu từ 0
+// Lấy tên band từ UDV
+String bandName = vars.get(&quot;band&quot; + tnum)
+// Gán vào biến tạm để JSON body dùng
+vars.put(&quot;currentBand&quot;, bandName)
+// description
+String threadName = ctx.getThreadName()
+String description = &quot;Created by &quot; + threadName
+vars.put(&quot;currentDescription&quot;, description)</stringProp>
+        </JSR223PreProcessor>
+        <hashTree/>
+        <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="Extract Band Id">
+          <stringProp name="JSONPostProcessor.referenceNames">bandId</stringProp>
+          <stringProp name="JSONPostProcessor.jsonPathExprs">$.id</stringProp>
+          <stringProp name="JSONPostProcessor.match_numbers">1</stringProp>
+        </JSONPostProcessor>
+        <hashTree/>
+        <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager">
+          <collectionProp name="HeaderManager.headers">
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Content-Type</stringProp>
+              <stringProp name="Header.value">application/json</stringProp>
+            </elementProp>
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Authorization</stringProp>
+              <stringProp name="Header.value">Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbjIiLCJpYXQiOjE3NjgxNjY4NzcsImV4cCI6MTc2ODUyNjg3N30._rGn3H1HNrisP9932mPz92wkgy65P6MlduBKVatGnn4</stringProp>
+            </elementProp>
+          </collectionProp>
+        </HeaderManager>
+        <hashTree/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="ADMIN2-CREATE" enabled="false">
+          <stringProp name="HTTPSampler.path">/api/music-bands</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{&#xd;
+  &quot;name&quot;: &quot;${currentBand}&quot;,&#xd;
+  &quot;coordinates&quot;: { &quot;x&quot;: ${__Random(0,56)}, &quot;y&quot;: ${__Random(0,892)} },&#xd;
+  &quot;genre&quot;: &quot;SOUL&quot;,&#xd;
+  &quot;numberOfParticipants&quot;: ${__Random(1,20)},&#xd;
+  &quot;singlesCount&quot;: ${__Random(1,50)},&#xd;
+  &quot;description&quot;: &quot;Create by admin2&quot;,&#xd;
+  &quot;bestAlbum&quot;: { &quot;name&quot;: &quot;Album_${__threadNum}&quot;, &quot;tracks&quot;: ${__Random(1,20)} },&#xd;
+  &quot;albumsCount&quot;: ${__Random(1,10)},&#xd;
+  &quot;studio&quot;: { &quot;name&quot;: &quot;Studio_${__threadNum}&quot;, &quot;address&quot;: &quot;Address ${__threadNum}&quot; }&#xd;
+}&#xd;
+</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="ADMIN2 - UPDATE" enabled="false">
+          <stringProp name="HTTPSampler.path">/api/music-bands/13</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">PUT</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{&#xd;
+  &quot;name&quot;: &quot;The Rolling Codes Updated by admin2&quot;,&#xd;
+  &quot;coordinates&quot;: {&#xd;
+    &quot;x&quot;: 55.0,&#xd;
+    &quot;y&quot;: 250.0&#xd;
+  },&#xd;
+  &quot;genre&quot;: &quot;SOUL&quot;,&#xd;
+  &quot;numberOfParticipants&quot;: 18,&#xd;
+  &quot;singlesCount&quot;: 25,&#xd;
+  &quot;description&quot;: &quot;Updated by admin2&quot;,&#xd;
+  &quot;bestAlbum&quot;: {&#xd;
+    &quot;name&quot;: &quot;Debugging Symphony Reloaded 2&quot;,&#xd;
+    &quot;tracks&quot;: 15&#xd;
+  },&#xd;
+  &quot;albumsCount&quot;: 9,&#xd;
+  &quot;studio&quot;: {&#xd;
+    &quot;id&quot;: 102,&#xd;
+    &quot;name&quot;: &quot;Studio_Admin2&quot;,&#xd;
+    &quot;address&quot;: &quot;Address_Admin2&quot;&#xd;
+  }&#xd;
+}&#xd;
+</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="ADMIN2 - DELETE">
+          <stringProp name="HTTPSampler.path">/api/music-bands/10</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">DELETE</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree/>
+      </hashTree>
+      <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree">
+        <boolProp name="ResultCollector.error_logging">false</boolProp>
+        <objProp>
+          <name>saveConfig</name>
+          <value class="SampleSaveConfiguration">
+            <time>true</time>
+            <latency>true</latency>
+            <timestamp>true</timestamp>
+            <success>true</success>
+            <label>true</label>
+            <code>true</code>
+            <message>true</message>
+            <threadName>true</threadName>
+            <dataType>true</dataType>
+            <encoding>false</encoding>
+            <assertions>true</assertions>
+            <subresults>true</subresults>
+            <responseData>false</responseData>
+            <samplerData>false</samplerData>
+            <xml>false</xml>
+            <fieldNames>true</fieldNames>
+            <responseHeaders>false</responseHeaders>
+            <requestHeaders>false</requestHeaders>
+            <responseDataOnError>false</responseDataOnError>
+            <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+            <assertionsResultsToSave>0</assertionsResultsToSave>
+            <bytes>true</bytes>
+            <sentBytes>true</sentBytes>
+            <url>true</url>
+            <threadCounts>true</threadCounts>
+            <idleTime>true</idleTime>
+            <connectTime>true</connectTime>
+          </value>
+        </objProp>
+        <stringProp name="filename"></stringProp>
+      </ResultCollector>
+      <hashTree/>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>

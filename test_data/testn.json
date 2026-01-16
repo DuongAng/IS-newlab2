@@ -1,0 +1,112 @@
+[
+  {
+    "name": "Band_01",
+    "coordinates": { "x": 10.1, "y": 100 },
+    "genre": "SOUL",
+    "numberOfParticipants": 5,
+    "singlesCount": 2,
+    "description": "Band number one",
+    "bestAlbum": { "name": "Album_01", "tracks": 5 },
+    "albumsCount": 1,
+    "studio": { "name": "Studio_01", "address": "Address 01" }
+  },
+  {
+    "name": "Band_02",
+    "coordinates": { "x": 20.2, "y": 200 },
+    "genre": "HIP_HOP",
+    "numberOfParticipants": 6,
+    "singlesCount": 3,
+    "description": "Band number two",
+    "bestAlbum": { "name": "Album_02", "tracks": 6 },
+    "albumsCount": 2,
+    "studio": { "name": "Studio_02", "address": "Address 02" }
+  },
+  {
+    "name": "Band_03",
+    "coordinates": { "x": 30.3, "y": 300 },
+    "genre": "BRIT_POP",
+    "numberOfParticipants": 4,
+    "singlesCount": 1,
+    "description": "Band number three",
+    "bestAlbum": { "name": "Album_03", "tracks": 4 },
+    "albumsCount": 1,
+    "studio": { "name": "Studio_03", "address": "Address 03" }
+  },
+  {
+    "name": "Band_04",
+    "coordinates": { "x": 40.4, "y": 400 },
+    "genre": "PROGRESSIVE_ROCK",
+    "numberOfParticipants": 8,
+    "singlesCount": 5,
+    "description": "Band number four",
+    "bestAlbum": { "name": "Album_04", "tracks": 9 },
+    "albumsCount": 4,
+    "studio": { "name": "Studio_04", "address": "Address 04" }
+  },
+  {
+    "name": "Band_05",
+    "coordinates": { "x": 50.5, "y": 500 },
+    "genre": "PSYCHEDELIC_ROCK",
+    "numberOfParticipants": 7,
+    "singlesCount": 4,
+    "description": "Band number five",
+    "bestAlbum": { "name": "Album_05", "tracks": 7 },
+    "albumsCount": 3,
+    "studio": { "name": "Studio_05", "address": "Address 05" }
+  },
+  {
+    "name": "Band_06",
+    "coordinates": { "x": 60.6, "y": 600 },
+    "genre": "SOUL",
+    "numberOfParticipants": 5,
+    "singlesCount": 2,
+    "description": "Band number six",
+    "bestAlbum": { "name": "Album_06", "tracks": 5 },
+    "albumsCount": 2,
+    "studio": { "name": "Studio_06", "address": "Address 06" }
+  },
+  {
+    "name": "Band_07",
+    "coordinates": { "x": 70.7, "y": 700 },
+    "genre": "HIP_HOP",
+    "numberOfParticipants": 9,
+    "singlesCount": 6,
+    "description": "Band number seven",
+    "bestAlbum": { "name": "Album_07", "tracks": 10 },
+    "albumsCount": 5,
+    "studio": { "name": "Studio_07", "address": "Address 07" }
+  },
+  {
+    "name": "Band_08",
+    "coordinates": { "x": 80.8, "y": 800 },
+    "genre": "BRIT_POP",
+    "numberOfParticipants": 4,
+    "singlesCount": 1,
+    "description": "Band number eight",
+    "bestAlbum": { "name": "Album_08", "tracks": 4 },
+    "albumsCount": 1,
+    "studio": { "name": "Studio_08", "address": "Address 08" }
+  },
+  {
+    "name": "Band_09",
+    "coordinates": { "x": 90.9, "y": 900 },
+    "genre": "PROGRESSIVE_ROCK",
+    "numberOfParticipants": 10,
+    "singlesCount": 7,
+    "description": "Band number nine",
+    "bestAlbum": { "name": "Album_09", "tracks": 12 },
+    "albumsCount": 6,
+    "studio": { "name": "Studio_09", "address": "Address 09" }
+  },
+  {
+    "name": "Band_10",
+    "coordinates": { "x": 100.0, "y": 1000 },
+    "genre": "PSYCHEDELIC_ROCK",
+    "numberOfParticipants": 6,
+    "singlesCount": 3,
+    "description": "Band number ten",
+    "bestAlbum": { "name": "Album_10", "tracks": 8 },
+    "albumsCount": 3,
+    "studio": { "name": "Studio_10", "address": "Address 10" }
+  }
+]
